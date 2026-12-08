@@ -4,13 +4,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
-import java.util.function.Function;
 
-import org.springframework.cglib.core.Local;
-import org.springframework.context.annotation.Description;
 import org.springframework.stereotype.Service;
 
 import com.andrey.gerenciador_estoque.domain.MovimentacaoEstoque;
+import com.andrey.gerenciador_estoque.domain.Produto;
 import com.andrey.gerenciador_estoque.enums.TipoMovimentacao;
 import com.andrey.gerenciador_estoque.repository.MovimentacaoEstoqueRepository;
 
@@ -21,7 +19,10 @@ import lombok.RequiredArgsConstructor;
 public class MovimentacaoEstoqueService {
 private final MovimentacaoEstoqueRepository repository;
 
-   
+    public MovimentacaoEstoque criarMovimentacao(MovimentacaoEstoque mEstoque){
+      mEstoque.setDataHora(LocalDateTime.now());
+      return repository.save(mEstoque);
+    }
 
     public List<MovimentacaoEstoque> listarPelaData(LocalDate data){
         LocalDateTime horaInicio = data.atStartOfDay();

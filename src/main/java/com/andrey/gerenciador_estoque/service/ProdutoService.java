@@ -18,7 +18,7 @@ private final ProdutoRepository repository;
     public List<Produto> listarProdutos(){
         return repository.findAll();
     }
-    public Produto adcionarNovoProduto(Produto produto){
+    public Produto adicionarNovoProduto(Produto produto){
         boolean existe = repository.existsByCodigoBarras(produto.getCodigoBarras());
         if(existe){
             throw new IllegalArgumentException("Produto já existe");
